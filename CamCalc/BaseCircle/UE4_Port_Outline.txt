@@ -1,0 +1,48 @@
+# UE4 Camshaft Calculator Port - Project Outline
+
+## Project Goal
+Rebuild the 2D web-based Camshaft Calculator into a robust, high-performance application using Unreal Engine 4 (UE4). The goal is to translate the complex mathematical models and kinematic simulations from Javascript into UE4 (using C++ or Blueprints) while upgrading the user interface to UMG (Unreal Motion Graphics) and potentially upgrading the visual simulation to utilize UE4's rendering capabilities.
+
+## What We Are Doing
+We are transitioning an interactive HTML/JS application that calculates valve overlap, required lifter diameters, and visually simulates flat tappet camshaft kinematics into a compiled desktop application. The core challenge will be porting the mathematical physics engine (specifically the Monotonic Cubic Spline algorithms and kinematic offset formulas) into UE4.
+
+## Key Mathematical & Physics Discoveries (What We Figured Out & Why)
+
+1. **The Necessity of the Monotonic Cubic Spline:**
+   - *Why:* Simply drawing straight lines between entered lift duration points creates a jagged, mathematically incorrect profile. A CNC grinder cuts a smooth curve.
+   - *Solution:* We implemented a Fritsch-Butland Monotonic Cubic Spline. This generates a perfectly continuous curve that accelerates and decelerates realistically between points.
+   - *Crucial Detail:* We must explicitly force the slope (velocity) to `0` at the peak lift data point. If we don't, the math creates a microscopic sharp "V" at the nose, which breaks flat tappet geometry.
+
+2. **Kinematic Offset & Minimum Required Lifter Diameter:**
+   - *Why:* As a cam lobe spins against a flat lifter, the contact point slides away from the center. If it slides past the edge, the lifter digs into the lobe (failure).
+   - *Solution:* The distance the contact point moves from the center is exactly equal to the "velocity" (the mathematical derivative, or slope) of the lift curve at that specific degree of rotation. The Absolute Minimum Required Diameter is exactly `Max Velocity * 2`. We learned that calculating this from the smooth spline curve yields a higher, more accurate requirement than just averaging the points.
+
+3. **Crowned Tappet Physics (Lifter Crown Drop):**
+   - *Why:* Real flat tappets often have a tiny taper (e.g., .002" drop on the edges). This actually acts like a massive spherical roller (e.g., a 40-inch radius).
+   - *Solution:* A crowned lifter curves *away* from the lobe, forcing the physical contact point to stay closer to the center than a perfectly flat lifter. 
+   - *The Math:* We calculate the Crown Radius: `Rc = (r^2 + h^2) / (2h)`. Then we apply a kinematic dampening factor to the velocity: `Actual Offset = Velocity * [ Rc / (Rc + BaseRadius + Lift) ]`. This gives the user a slight safety margin on their required lifter diameter.
+
+4. **Undercut / Swallowtail Prevention at the Nose:**
+   - *Why:* If the user enters a highly aggressive profile (e.g., high lift, very short duration), the spline math might request a deceleration that is physically impossible for a flat tappet to trace (negative radius of curvature). Mathematically, this causes the generated shape to invert upon itself, creating a looped "swallowtail" artifact.
+   - *Solution:* We dynamically calculate the absolute physical maximum limit for the lift derivative (`Lprime`) near the nose using trigonometry: `Max Lprime = (BaseRadius + Lift) * tan(AngleFromNose)`. We clamp the mathematical velocity to this limit, effectively "grinding off" the impossible geometry and yielding a realistic, sharp, pointed cusp.
+
+5. **Drawing the Flat Tappet Envelope:**
+   - *Why:* A cam lobe designed for a flat tappet isn't just the "pitch curve" (lift + base circle). It is the "envelope" of all the lines tangent to the tappet face.
+   - *Solution:* The true Cartesian coordinates for drawing the cam lobe are offset by the velocity: 
+     - `X = (BaseRadius + Lift) * sin(theta) + Velocity * cos(theta)`
+     - `Y = (BaseRadius + Lift) * cos(theta) - Velocity * sin(theta)`
+
+## Source Reference Files
+When beginning the UE4 project, these files contain the exact math, logic, and structure that must be ported:
+
+1. **`src/js/animation.js`**
+   - *Contains:* The Monotonic Cubic Spline implementation, the visual drawing loop, the calculation of `Rc` (Crown Radius), the live minimum diameter calculation loop, and the undercut/swallowtail clamping logic.
+
+2. **`src/js/my_camcalculator.min.js`**
+   - *Contains:* The global data parser, the valve event calculators (Overlap, Intake/Exhaust Open/Close, Centerlines), the spline logic used for the graph data, and the static HTML structure used for the Cam Card PDF export.
+
+3. **`src/index.html`**
+   - *Contains:* The complete UI structure, including all input fields, their logical groupings (Intake vs Exhaust durations), and the structural hierarchy needed to build the UMG Widgets.
+
+4. **`src/css/style.css` & `src/css/my_camcalculator_style.min.css`**
+   - *Contains:* Visual layout, spacing, and color-coding references (e.g., Blue for Profile 1, Red for Profile 2) that should be matched in the UE4 UI materials.

@@ -1,0 +1,29 @@
+{
+  "name": "mgi-cam-calc",
+  "version": "1.0.0",
+  "description": "MGI SpeedWare Camshaft Calculator",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder build --win --publish never"
+  },
+  "build": {
+    "appId": "com.mgispeedware.camcalc",
+    "productName": "Camshaft Calculator",
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/icon.png"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "src/**/*"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^41.0.3",
+    "electron-builder": "^26.8.1"
+  }
+}

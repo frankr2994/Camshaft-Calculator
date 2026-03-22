@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camshaft Calculator & Valve Overlap Profiles</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/my_camcalculator_style.min.css">
+    <link rel="stylesheet" href="css/all.css">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <img src="assets/featured_camshaft.jpg" alt="Camshaft Header" class="header-img">
+        <div class="logo-container">
+            <img src="assets/icon.png" alt="MGI Logo" class="logo">
+            <h1>Camshaft Calculator</h1>
+        </div>
+        <p class="underline">Interactive tool for evaluating valve overlap and cam profiles.</p>
+    </header>
+
+        <section id="camshaft-calc" class="section-background white">
+            <div class="max-wrap relative" style="overflow: visible;">
+            <div id="camshaft-calc">
+                <div class="graph-wrapper">
+                    <div class="graph-info">
+                        <a href="javascript:void(0)" profile="1" class="tab graph-tab active-graph">Profile 1</a>
+                        <a href="javascript:void(0)" profile="2" class="tab graph-tab">Profile 2</a>
+                        <a href="javascript:void(0)" profile="3" class="tab graph-tab">Profile 3</a>
+                        <a href="javascript:void(0)" profile="4" class="tab graph-tab">Profile 4</a>
+                        <a href="javascript:void(0)" id="cycle-button" class="tab overlay-tab">Show Cycles</a>
+                        <a href="javascript:void(0)" class="multi-graph-button tab">Show All Profiles</a>
+                    </div>
+                    
+                    <div id="profile-1" class="graph-and-input">
+                        <div class="graph-box">
+                            <span class="graph-tag TDC-tag">TDC</span>
+                            <span class="graph-tag BDC-right-tag">BDC</span>
+                            <span class="graph-tag BDC-left-tag">BDC</span>
+                            <span class="graph-tag lift-tag">0.050″</span>
+                            <div class="graph lines"></div>
+                            <div class="graph points"></div>
+                            <div class="legend-box"></div>
+                        </div>
+                        <div id="output-1" profile="1" class="graph-outputs">
+                            <div class="output-groups exhaust-outputs">
+                                <div class="single-output e-open">Exhaust Open: <span class="output-num output-span">--</span> <span class="direction">BBDC</span></div>
+                                <div class="single-output e-center">Exhaust Centerline: <span class="output-num output-span">--</span> <span class="direction">BTDC</span></div>
+                                <div class="single-output e-close">Exhaust Close: <span class="output-num output-span">--</span> <span class="direction">ATDC</span></div>
+                            </div>
+                            <div class="output-groups intake-outputs">
+                                <div class="single-output i-open">Intake Open: <span class="output-num output-span">--</span> <span class="direction">BTDC</span></div>
+                                <div class="single-output i-center">Intake Centerline: <span class="output-num output-span">--</span> <span class="direction">ATDC</span></div>
+                                <div class="single-output i-close">Intake Close: <span class="output-num output-span">--</span> <span class="direction">ABDC</span></div>
+                            </div>
+                        </div>
+                        <div class="animation-container" id="animation-1">
+                            <div class="box-header anim-header">Cam Animation - Profile 1</div>
+                            <div class="canvas-wrapper">
+                                <canvas id="cam-canvas-1" width="400" height="400"></canvas>
+                            </div>
+                            <div class="anim-controls">
+                                <button class="anim-btn play-pause" profile="1">Play Animation</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="profile-2" class="graph-and-input" style="display:none;">
+                        <div class="graph-box">
+                            <span class="graph-tag TDC-tag">TDC</span>
+                            <span class="graph-tag BDC-right-tag">BDC</span>
+                            <span class="graph-tag BDC-left-tag">BDC</span>
+                            <span class="graph-tag lift-tag">0.050″</span>
+                            <div class="graph lines"></div>
+                            <div class="graph points"></div>
+                            <div class="legend-box"></div>
+                        </div>
+                        <div id="output-2" profile="2" class="graph-outputs" style="display:none;">
+                            <div class="output-groups exhaust-outputs">
+                                <div class="single-output e-open">Exhaust Open: <span class="output-num output-span">--</span> <span class="direction">BBDC</span></div>
+                                <div class="single-output e-center">Exhaust Centerline: <span class="output-num output-span">--</span> <span class="direction">BTDC</span></div>
+                                <div class="single-output e-close">Exhaust Close: <span class="output-num output-span">--</span> <span class="direction">ATDC</span></div>
+                            </div>
+                            <div class="output-groups intake-outputs">
+                                <div class="single-output i-open">Intake Open: <span class="output-num output-span">--</span> <span class="direction">BTDC</span></div>
+                                <div class="single-output i-center">Intake Centerline: <span class="output-num output-span">--</span> <span class="direction">ATDC</span></div>
+                                <div class="single-output i-close">Intake Close: <span class="output-num output-span">--</span> <span class="direction">ABDC</span></div>
+                            </div>
+                        </div>
+                        <div class="animation-container" id="animation-2" style="display:none;">
+                            <div class="box-header anim-header">Cam Animation - Profile 2</div>
+                            <div class="canvas-wrapper">
+                                <canvas id="cam-canvas-2" width="400" height="400"></canvas>
+                            </div>
+                            <div class="anim-controls">
+                                <button class="anim-btn play-pause" profile="2">Play Animation</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="profile-3" class="graph-and-input" style="display:none;">
+                        <div class="graph-box">
+                            <span class="graph-tag TDC-tag">TDC</span>
+                            <span class="graph-tag BDC-right-tag">BDC</span>
+                            <span class="graph-tag BDC-left-tag">BDC</span>
+                            <span class="graph-tag lift-tag">0.050″</span>
+                            <div class="graph lines"></div>
+                            <div class="graph points"></div>
+                            <div class="legend-box"></div>
+                        </div>
+                        <div id="output-3" profile="3" class="graph-outputs" style="display:none;">
+                            <div class="output-groups exhaust-outputs">
+                                <div class="single-output e-open">Exhaust Open: <span class="output-num output-span">--</span> <span class="direction">BBDC</span></div>
+                                <div class="single-output e-center">Exhaust Centerline: <span class="output-num output-span">--</span> <span class="direction">BTDC</span></div>
+                                <div class="single-output e-close">Exhaust Close: <span class="output-num output-span">--</span> <span class="direction">ATDC</span></div>
+                            </div>
+                            <div class="output-groups intake-outputs">
+                                <div class="single-output i-open">Intake Open: <span class="output-num output-span">--</span> <span class="direction">BTDC</span></div>
+                                <div class="single-output i-center">Intake Centerline: <span class="output-num output-span">--</span> <span class="direction">ATDC</span></div>
+                                <div class="single-output i-close">Intake Close: <span class="output-num output-span">--</span> <span class="direction">ABDC</span></div>
+                            </div>
+                        </div>
+                        <div class="animation-container" id="animation-3" style="display:none;">
+                            <div class="box-header anim-header">Cam Animation - Profile 3</div>
+                            <div class="canvas-wrapper">
+                                <canvas id="cam-canvas-3" width="400" height="400"></canvas>
+                            </div>
+                            <div class="anim-controls">
+                                <button class="anim-btn play-pause" profile="3">Play Animation</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="profile-4" class="graph-and-input" style="display:none;">
+                        <div class="graph-box">
+                            <span class="graph-tag TDC-tag">TDC</span>
+                            <span class="graph-tag BDC-right-tag">BDC</span>
+                            <span class="graph-tag BDC-left-tag">BDC</span>
+                            <span class="graph-tag lift-tag">0.050″</span>
+                            <div class="graph lines"></div>
+                            <div class="graph points"></div>
+                            <div class="legend-box"></div>
+                        </div>
+                        <div id="output-4" profile="4" class="graph-outputs" style="display:none;">
+                            <div class="output-groups exhaust-outputs">
+                                <div class="single-output e-open">Exhaust Open: <span class="output-num output-span">--</span> <span class="direction">BBDC</span></div>
+                                <div class="single-output e-center">Exhaust Centerline: <span class="output-num output-span">--</span> <span class="direction">BTDC</span></div>
+                                <div class="single-output e-close">Exhaust Close: <span class="output-num output-span">--</span> <span class="direction">ATDC</span></div>
+                            </div>
+                            <div class="output-groups intake-outputs">
+                                <div class="single-output i-open">Intake Open: <span class="output-num output-span">--</span> <span class="direction">BTDC</span></div>
+                                <div class="single-output i-center">Intake Centerline: <span class="output-num output-span">--</span> <span class="direction">ATDC</span></div>
+                                <div class="single-output i-close">Intake Close: <span class="output-num output-span">--</span> <span class="direction">ABDC</span></div>
+                            </div>
+                        </div>
+                        <div class="animation-container" id="animation-4" style="display:none;">
+                            <div class="box-header anim-header">Cam Animation - Profile 4</div>
+                            <div class="canvas-wrapper">
+                                <canvas id="cam-canvas-4" width="400" height="400"></canvas>
+                            </div>
+                            <div class="anim-controls">
+                                <button class="anim-btn play-pause" profile="4">Play Animation</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inputs for each profile -->
+                    <div id="input-1" profile="1" class="graph-inputs">
+                        <div class="box-header">Inputs<a href="javascript:void(0)">show units</a></div>
+                        <div class="text-input-container"><div>Cam Name</div><div class="content-row"><input class="cam_name md-input" type="text" placeholder="e.g. Grind #123"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; color: #afd8f8;">Intake Durations</h4>
+                        <div class="text-input-container"><div>at 0.010″</div><div class="content-row"><input class="in_010 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.020″</div><div class="content-row"><input class="in_020 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.040″</div><div class="content-row"><input class="in_040 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.050″</div><div class="content-row"><input class="in_050 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.100″</div><div class="content-row"><input class="in_100 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.150″</div><div class="content-row"><input class="in_150 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.200″</div><div class="content-row"><input class="in_200 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.250″</div><div class="content-row"><input class="in_250 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.300″</div><div class="content-row"><input class="in_300 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.350″</div><div class="content-row"><input class="in_350 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.400″</div><div class="content-row"><input class="in_400 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.450″</div><div class="content-row"><input class="in_450 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.500″</div><div class="content-row"><input class="in_500 md-input" type="number"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; margin-top: 15px; color: #edc240;">Exhaust Durations</h4>
+                        <div class="text-input-container"><div>at 0.010″</div><div class="content-row"><input class="ex_010 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.020″</div><div class="content-row"><input class="ex_020 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.040″</div><div class="content-row"><input class="ex_040 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.050″</div><div class="content-row"><input class="ex_050 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.100″</div><div class="content-row"><input class="ex_100 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.150″</div><div class="content-row"><input class="ex_150 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.200″</div><div class="content-row"><input class="ex_200 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.250″</div><div class="content-row"><input class="ex_250 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.300″</div><div class="content-row"><input class="ex_300 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.350″</div><div class="content-row"><input class="ex_350 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.400″</div><div class="content-row"><input class="ex_400 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.450″</div><div class="content-row"><input class="ex_450 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.500″</div><div class="content-row"><input class="ex_500 md-input" type="number"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; margin-top: 15px;">Cam Specs</h4>
+                        <div class="text-input-container"><div>Lobe Separation Angle</div><div class="content-row"><input class="input_lsa md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>Advance</div><div class="content-row"><input class="input_adv md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>Valve Lift Intake (e.g. 550)</div><div class="content-row"><input class="input_lift_in md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>Valve Lift Exhaust (e.g. 550)</div><div class="content-row"><input class="input_lift_ex md-input" type="number"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; margin-top: 15px; color: #3da568;">Animation Specs</h4>
+                        <div class="text-input-container"><div>Base Circle Dia. (in)</div><div class="content-row"><input class="input_base_circle md-input" type="number" value="1.5" step="0.01"></div></div>
+                        <div class="text-input-container"><div>Lifter Dia. (in)</div><div class="content-row"><input class="input_lifter_dia md-input" type="number" value="0.842" step="0.001"></div></div>
+                        <div class="text-input-container"><div>Lifter Crown Drop (in)</div><div class="content-row"><input class="input_crown_drop md-input" type="number" value="0.000" step="0.001"></div></div>
+                        <div class="text-input-container"><div>Lobe to Animate</div><div class="content-row">
+                            <select class="input_lobe_type md-input" style="width: 100px !important;">
+                                <option value="intake">Intake</option>
+                                <option value="exhaust">Exhaust</option>
+                            </select>
+                        </div></div>
+                        <div class="reset-container input-button"><a href="javascript:void(0)">Reset Values</a></div>
+                    </div>
+
+                    <!-- Repeat inputs for 2, 3, 4 -->
+                    <div id="input-2" profile="2" class="graph-inputs" style="display:none;">
+                        <div class="box-header">Inputs<a href="javascript:void(0)">show units</a></div>
+                        <div class="text-input-container"><div>Cam Name</div><div class="content-row"><input class="cam_name md-input" type="text" placeholder="e.g. Grind #123"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; color: #afd8f8;">Intake Durations</h4>
+                        <div class="text-input-container"><div>at 0.010″</div><div class="content-row"><input class="in_010 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.020″</div><div class="content-row"><input class="in_020 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.040″</div><div class="content-row"><input class="in_040 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.050″</div><div class="content-row"><input class="in_050 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.100″</div><div class="content-row"><input class="in_100 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.150″</div><div class="content-row"><input class="in_150 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.200″</div><div class="content-row"><input class="in_200 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.250″</div><div class="content-row"><input class="in_250 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.300″</div><div class="content-row"><input class="in_300 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.350″</div><div class="content-row"><input class="in_350 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.400″</div><div class="content-row"><input class="in_400 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.450″</div><div class="content-row"><input class="in_450 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.500″</div><div class="content-row"><input class="in_500 md-input" type="number"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; margin-top: 15px; color: #edc240;">Exhaust Durations</h4>
+                        <div class="text-input-container"><div>at 0.010″</div><div class="content-row"><input class="ex_010 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.020″</div><div class="content-row"><input class="ex_020 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.040″</div><div class="content-row"><input class="ex_040 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.050″</div><div class="content-row"><input class="ex_050 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.100″</div><div class="content-row"><input class="ex_100 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.150″</div><div class="content-row"><input class="ex_150 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.200″</div><div class="content-row"><input class="ex_200 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.250″</div><div class="content-row"><input class="ex_250 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.300″</div><div class="content-row"><input class="ex_300 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.350″</div><div class="content-row"><input class="ex_350 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.400″</div><div class="content-row"><input class="ex_400 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.450″</div><div class="content-row"><input class="ex_450 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.500″</div><div class="content-row"><input class="ex_500 md-input" type="number"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; margin-top: 15px;">Cam Specs</h4>
+                        <div class="text-input-container"><div>Lobe Separation Angle</div><div class="content-row"><input class="input_lsa md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>Advance</div><div class="content-row"><input class="input_adv md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>Valve Lift Intake (e.g. 550)</div><div class="content-row"><input class="input_lift_in md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>Valve Lift Exhaust (e.g. 550)</div><div class="content-row"><input class="input_lift_ex md-input" type="number"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; margin-top: 15px; color: #3da568;">Animation Specs</h4>
+                        <div class="text-input-container"><div>Base Circle Dia. (in)</div><div class="content-row"><input class="input_base_circle md-input" type="number" value="1.5" step="0.01"></div></div>
+                        <div class="text-input-container"><div>Lifter Dia. (in)</div><div class="content-row"><input class="input_lifter_dia md-input" type="number" value="0.842" step="0.001"></div></div>
+                        <div class="text-input-container"><div>Lifter Crown Drop (in)</div><div class="content-row"><input class="input_crown_drop md-input" type="number" value="0.000" step="0.001"></div></div>
+                        <div class="text-input-container"><div>Lobe to Animate</div><div class="content-row">
+                            <select class="input_lobe_type md-input" style="width: 100px !important;">
+                                <option value="intake">Intake</option>
+                                <option value="exhaust">Exhaust</option>
+                            </select>
+                        </div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; margin-top: 15px; color: #3da568;">Animation Specs</h4>
+                        <div class="text-input-container"><div>Base Circle Dia. (in)</div><div class="content-row"><input class="input_base_circle md-input" type="number" value="1.5" step="0.01"></div></div>
+                        <div class="text-input-container"><div>Lifter Dia. (in)</div><div class="content-row"><input class="input_lifter_dia md-input" type="number" value="0.842" step="0.001"></div></div>
+                        <div class="text-input-container"><div>Lifter Crown Drop (in)</div><div class="content-row"><input class="input_crown_drop md-input" type="number" value="0.000" step="0.001"></div></div>
+                        <div class="text-input-container"><div>Lobe to Animate</div><div class="content-row">
+                            <select class="input_lobe_type md-input" style="width: 100px !important;">
+                                <option value="intake">Intake</option>
+                                <option value="exhaust">Exhaust</option>
+                            </select>
+                        </div></div>
+                        <div class="reset-container input-button"><a href="javascript:void(0)">Reset Values</a></div>
+                    </div>
+
+                    <div id="input-3" profile="3" class="graph-inputs" style="display:none;">
+                        <div class="box-header">Inputs<a href="javascript:void(0)">show units</a></div>
+                        <div class="text-input-container"><div>Cam Name</div><div class="content-row"><input class="cam_name md-input" type="text" placeholder="e.g. Grind #123"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; color: #afd8f8;">Intake Durations</h4>
+                        <div class="text-input-container"><div>at 0.010″</div><div class="content-row"><input class="in_010 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.020″</div><div class="content-row"><input class="in_020 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.040″</div><div class="content-row"><input class="in_040 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.050″</div><div class="content-row"><input class="in_050 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.100″</div><div class="content-row"><input class="in_100 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.150″</div><div class="content-row"><input class="in_150 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.200″</div><div class="content-row"><input class="in_200 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.250″</div><div class="content-row"><input class="in_250 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.300″</div><div class="content-row"><input class="in_300 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.350″</div><div class="content-row"><input class="in_350 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.400″</div><div class="content-row"><input class="in_400 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.450″</div><div class="content-row"><input class="in_450 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.500″</div><div class="content-row"><input class="in_500 md-input" type="number"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; margin-top: 15px; color: #edc240;">Exhaust Durations</h4>
+                        <div class="text-input-container"><div>at 0.010″</div><div class="content-row"><input class="ex_010 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.020″</div><div class="content-row"><input class="ex_020 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.040″</div><div class="content-row"><input class="ex_040 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.050″</div><div class="content-row"><input class="ex_050 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.100″</div><div class="content-row"><input class="ex_100 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.150″</div><div class="content-row"><input class="ex_150 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.200″</div><div class="content-row"><input class="ex_200 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.250″</div><div class="content-row"><input class="ex_250 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.300″</div><div class="content-row"><input class="ex_300 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.350″</div><div class="content-row"><input class="ex_350 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.400″</div><div class="content-row"><input class="ex_400 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.450″</div><div class="content-row"><input class="ex_450 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.500″</div><div class="content-row"><input class="ex_500 md-input" type="number"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; margin-top: 15px;">Cam Specs</h4>
+                        <div class="text-input-container"><div>Lobe Separation Angle</div><div class="content-row"><input class="input_lsa md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>Advance</div><div class="content-row"><input class="input_adv md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>Valve Lift Intake (e.g. 550)</div><div class="content-row"><input class="input_lift_in md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>Valve Lift Exhaust (e.g. 550)</div><div class="content-row"><input class="input_lift_ex md-input" type="number"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; margin-top: 15px; color: #3da568;">Animation Specs</h4>
+                        <div class="text-input-container"><div>Base Circle Dia. (in)</div><div class="content-row"><input class="input_base_circle md-input" type="number" value="1.5" step="0.01"></div></div>
+                        <div class="text-input-container"><div>Lifter Dia. (in)</div><div class="content-row"><input class="input_lifter_dia md-input" type="number" value="0.842" step="0.001"></div></div>
+                        <div class="text-input-container"><div>Lifter Crown Drop (in)</div><div class="content-row"><input class="input_crown_drop md-input" type="number" value="0.000" step="0.001"></div></div>
+                        <div class="text-input-container"><div>Lobe to Animate</div><div class="content-row">
+                            <select class="input_lobe_type md-input" style="width: 100px !important;">
+                                <option value="intake">Intake</option>
+                                <option value="exhaust">Exhaust</option>
+                            </select>
+                        </div></div>
+                        <div class="reset-container input-button"><a href="javascript:void(0)">Reset Values</a></div>
+                    </div>
+
+                    <div id="input-4" profile="4" class="graph-inputs" style="display:none;">
+                        <div class="box-header">Inputs<a href="javascript:void(0)">show units</a></div>
+                        <div class="text-input-container"><div>Cam Name</div><div class="content-row"><input class="cam_name md-input" type="text" placeholder="e.g. Grind #123"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; color: #afd8f8;">Intake Durations</h4>
+                        <div class="text-input-container"><div>at 0.010″</div><div class="content-row"><input class="in_010 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.020″</div><div class="content-row"><input class="in_020 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.040″</div><div class="content-row"><input class="in_040 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.050″</div><div class="content-row"><input class="in_050 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.100″</div><div class="content-row"><input class="in_100 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.150″</div><div class="content-row"><input class="in_150 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.200″</div><div class="content-row"><input class="in_200 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.250″</div><div class="content-row"><input class="in_250 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.300″</div><div class="content-row"><input class="in_300 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.350″</div><div class="content-row"><input class="in_350 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.400″</div><div class="content-row"><input class="in_400 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.450″</div><div class="content-row"><input class="in_450 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.500″</div><div class="content-row"><input class="in_500 md-input" type="number"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; margin-top: 15px; color: #edc240;">Exhaust Durations</h4>
+                        <div class="text-input-container"><div>at 0.010″</div><div class="content-row"><input class="ex_010 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.020″</div><div class="content-row"><input class="ex_020 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.040″</div><div class="content-row"><input class="ex_040 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.050″</div><div class="content-row"><input class="ex_050 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.100″</div><div class="content-row"><input class="ex_100 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.150″</div><div class="content-row"><input class="ex_150 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.200″</div><div class="content-row"><input class="ex_200 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.250″</div><div class="content-row"><input class="ex_250 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.300″</div><div class="content-row"><input class="ex_300 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.350″</div><div class="content-row"><input class="ex_350 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.400″</div><div class="content-row"><input class="ex_400 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.450″</div><div class="content-row"><input class="ex_450 md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>at 0.500″</div><div class="content-row"><input class="ex_500 md-input" type="number"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; margin-top: 15px;">Cam Specs</h4>
+                        <div class="text-input-container"><div>Lobe Separation Angle</div><div class="content-row"><input class="input_lsa md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>Advance</div><div class="content-row"><input class="input_adv md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>Valve Lift Intake (e.g. 550)</div><div class="content-row"><input class="input_lift_in md-input" type="number"></div></div>
+                        <div class="text-input-container"><div>Valve Lift Exhaust (e.g. 550)</div><div class="content-row"><input class="input_lift_ex md-input" type="number"></div></div>
+                        <h4 style="margin-left: 10px; margin-bottom: 5px; margin-top: 15px; color: #3da568;">Animation Specs</h4>
+                        <div class="text-input-container"><div>Base Circle Dia. (in)</div><div class="content-row"><input class="input_base_circle md-input" type="number" value="1.5" step="0.01"></div></div>
+                        <div class="text-input-container"><div>Lifter Dia. (in)</div><div class="content-row"><input class="input_lifter_dia md-input" type="number" value="0.842" step="0.001"></div></div>
+                        <div class="text-input-container"><div>Lifter Crown Drop (in)</div><div class="content-row"><input class="input_crown_drop md-input" type="number" value="0.000" step="0.001"></div></div>
+                        <div class="text-input-container"><div>Lobe to Animate</div><div class="content-row">
+                            <select class="input_lobe_type md-input" style="width: 100px !important;">
+                                <option value="intake">Intake</option>
+                                <option value="exhaust">Exhaust</option>
+                            </select>
+                        </div></div>
+                        <div class="reset-container input-button"><a href="javascript:void(0)">Reset Values</a></div>
+                    </div>
+
+                    <!-- Other outputs handled by JS -->
+
+
+                    <div id="combustion-overlay" class="cycle-overlay"><span>Combustion</span><tag class="before-tag">BBDC<i class="fas fa-long-arrow-alt-right"></i></tag></div>
+                    <div id="exhaust-overlay" class="cycle-overlay"><span>Exhaust</span><tag class="after-tag">ABDC<i class="fas fa-long-arrow-alt-right"></i></tag><tag class="before-tag">BTDC<i class="fas fa-long-arrow-alt-right"></i></tag></div>
+                    <div id="intake-overlay" class="cycle-overlay"><span>Intake</span><tag class="after-tag">ATDC<i class="fas fa-long-arrow-alt-right"></i></tag><tag class="before-tag">BBDC<i class="fas fa-long-arrow-alt-right"></i></tag></div>
+                    <div id="compression-overlay" class="cycle-overlay"><span>Compression</span><tag class="after-tag">ABDC<i class="fas fa-long-arrow-alt-right"></i></tag></div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Descriptive content -->
+        <section class="section-background grey">
+            <div class="max-wrap">
+                <h2>How to use MGI’s Camshaft Calculator</h2>
+                <p>When shopping for camshafts, enter each of their supplied <strong>cam card specs</strong>. You can compare up to four cam cards. For boosted applications, compare especially the valve overlap — the more valve overlap, the less effective your blower/supercharger will be.</p>
+            </div>
+        </section>
+
+        <section class="section-background">
+            <div class="max-wrap half-width-container">
+                <div class="half-width">
+                    <h2>What is valve overlap</h2>
+                    <p>Overlap is the span (measured in crankshaft degrees) when the exhaust valve and intake valve are both open. Larger overlap area can lead to power loss in blown engines as charge is blown straight out the tailpipe.</p>
+                </div>
+                <div class="half-width centered">
+                    <img src="assets/camshaft-overlap.jpg" alt="camshaft overlap area">
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/jquery.flot.min.js"></script>
+    <script src="js/curvedLines.min.js"></script>
+    <script src="js/flotAxes.min.js"></script>
+    <script src="js/html2canvas.min.js"></script>
+    <script src="js/my_camcalculator.min.js"></script>
+    <script src="js/animation.js"></script>
+    
+</body>
+</html>
